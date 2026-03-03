@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عالم التعلم السحري - ألعاب تعليمية لذوي صعوبات التعلم</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* OpenDyslexic font for dyslexic-friendly text */
+        @font-face {
+            font-family: 'OpenDyslexic';
+            src: url('https://cdn.jsdelivr.net/npm/open-dyslexic@1.0.3/otf/OpenDyslexic-Regular.otf');
+        }
+        
+        .dyslexic-font {
+            font-family: 'OpenDyslexic', 'Cairo', sans-serif;
+            letter-spacing: 0.1em;
+            line-height: 1.8;
+        }
+        
+        /* 3D effect for game cards */
+        .game-card {
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-10px) rotateX(5deg);
+        }
+        
+        /* Animation for rewards */
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Progress bar animation */
+        @keyframes progress {
+            0% { width: 0%; }
+            100% { width: var(--progress); }
+        }
+        
+        .progress-bar {
+            --progress: 75%;
+            animation: progress 1.5s ease-out forwards;
+        }
+        
+        /* Game environment backgrounds */
+        .forest-bg {
+            background: linear-gradient(135deg, #1a5f7a 0%, #0ea5e9 100%);
+        }
+        
+        .sky-bg {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        }
+        
+        .island-bg {
+            background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    
+    <!-- 🔝 شريط التنقل -->
+   <nav class="bg-white shadow-lg sticky top-0 z-50">
+  <div class="container mx-auto px-4 flex justify-between items-center h-20">
+
+    <!-- Logo -->
+    <div class="flex items-center space-x-3 rtl:space-x-reverse">
+      <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+        <i class="fas fa-gamepad text-2xl text-indigo-600"></i>
+      </div>
+      <h1 class="text-2xl font-bold text-indigo-700">
+        عالم التعلم <span class="text-emerald-500">السحري</span>
+      </h1>
+    </div>
+
+    <!-- Desktop Menu (visible on lg and up) -->
+    <div class="hidden lg:flex space-x-8 rtl:space-x-reverse">
+      <a href="#home" class="text-gray-700 hover:text-indigo-600 font-semibold transition">الرئيسية</a>
+      <a href="#games" class="text-gray-700 hover:text-indigo-600 font-semibold transition">الألعاب</a>
+      <a href="dysgraphia.html" class="text-gray-700 hover:text-indigo-600 font-semibold transition">رحلة الخطاط</a>
+      <a href="dyscalculia.html" class="text-gray-700 hover:text-indigo-600 font-semibold transition">مغامرة الأرقام</a>
+      <a href="dyslexia.html" class="text-gray-700 hover:text-indigo-600 font-semibold transition">صائد الكلمات</a>
+      <a href="#features" class="text-gray-700 hover:text-indigo-600 font-semibold transition">المميزات</a>
+      <a href="#parents" class="text-gray-700 hover:text-indigo-600 font-semibold transition">للأهل والمعلمين</a>
+    </div>
+
+    <!-- CTA Button (desktop only) -->
+    <button class="hidden lg:block bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full font-semibold transition shadow-md hover:shadow-lg">
+        <a href="#games">
+             ابدأ اللعب مجانًا
+        </a>
+    </button>
+
+    <!-- Hamburger for mobile/tablet -->
+    <button id="menuBtn" class="lg:hidden text-gray-700 text-3xl">
+      ☰
+    </button>
+
+  </div>
+
+  <!-- Mobile Menu (visible under lg) -->
+  <div id="mobileMenu" class="hidden lg:hidden flex flex-col space-y-4 p-6 bg-white border-t text-right">
+      <a href="#home" class="text-gray-700 hover:text-indigo-600 font-semibold">الرئيسية</a>
+      <a href="#games" class="text-gray-700 hover:text-indigo-600 font-semibold">الألعاب</a>
+      <a href="dysgraphia.html" class="text-gray-700 hover:text-indigo-600 font-semibold">رحلة الخطاط</a>
+      <a href="dyscalculia.html" class="text-gray-700 hover:text-indigo-600 font-semibold">مغامرة الأرقام</a>
+      <a href="dyslexia.html" class="text-gray-700 hover:text-indigo-600 font-semibold">صائد الكلمات</a>
+      <a href="#features" class="text-gray-700 hover:text-indigo-600 font-semibold">المميزات</a>
+      <a href="#parents" class="text-gray-700 hover:text-indigo-600 font-semibold">للأهل والمعلمين</a>
+
+      <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-full font-semibold transition shadow-md hover:shadow-lg">
+        ابدأ اللعب مجانًا
+      </button>
+  </div>
+</nav>
+
+<script>
+  // Collapse toggle logic (simple + guaranteed to work)
+  const btn = document.getElementById("menuBtn");
+  const menu = document.getElementById("mobileMenu");
+
+  btn.onclick = () => {
+    menu.classList.toggle("hidden");
+  };
+</script>
+
+    <!-- 🏠 قسم الرئيسية -->
+    <section id="home" class="py-16 md:py-24 forest-bg text-white">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- Text Content -->
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+                        مغامرات <span class="text-yellow-300">تعليمية</span> ثلاثية الأبعاد
+                        <br>لأطفالنا المميزين
+                    </h2>
+                    <p class="text-xl mb-8 text-blue-100">
+                        منصة ألعاب تفاعلية مصممة خصيصًا لدعم الأطفال ذوي صعوبات التعلم، 
+                        تجمع بين المتعة والتعلم في بيئة آمنة ومحفزة.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="bg-white text-indigo-700 hover:bg-gray-100 px-8 py-4 rounded-full font-bold text-lg shadow-lg transition">
+                            <i class="fas fa-play ml-2"></i> <a href="#games">ابدأ المغامرة</a>
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-indigo-700 px-8 py-4 rounded-full font-bold text-lg transition">
+                            <i class="fas fa-video ml-2"></i> شاهد الفيديو التعريفي
+                        </button>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="flex flex-wrap mt-12 gap-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">٣+</div>
+                            <div class="text-blue-100">أنواع الألعاب</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">١٠٠+</div>
+                            <div class="text-blue-100">مستوى تعليمي</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">٥٠٠٠+</div>
+                            <div class="text-blue-100">طفل يستخدم المنصة</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 3D Animation Placeholder -->
+                <div class="md:w-1/2 relative">
+                    <div class="relative w-full h-96 md:h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+                        <!-- This would be a 3D WebGL scene in production -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-purple-900 flex items-center justify-center">
+                            <div class="text-center p-8">
+                                <div class="floating mb-6">
+                                    <i class="fas fa-cube text-8xl text-yellow-300"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold mb-4">عالم ثلاثي الأبعاد تفاعلي</h3>
+                                <p class="text-blue-200">بيئة غنية بالرسوم المتحركة والأصوات المحفزة</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Floating elements to simulate 3D -->
+                        <div class="absolute top-10 left-10 w-16 h-16 bg-yellow-400 rounded-full opacity-70 floating" style="animation-delay: 0.2s;"></div>
+                        <div class="absolute bottom-16 right-10 w-12 h-12 bg-pink-400 rounded-full opacity-70 floating" style="animation-delay: 0.5s;"></div>
+                        <div class="absolute top-1/2 left-1/4 w-20 h-20 bg-green-400 rounded-full opacity-70 floating" style="animation-delay: 0.8s;"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 🎮 قسم الألعاب التعليمية -->
+    <section id="games" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">ألعابنا <span class="text-indigo-600">التعليمية</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    ألعاب مصممة بأحدث تقنيات الرسوم ثلاثية الأبعاد، تقدم حلاً ممتعًا وتفاعليًا لأنواع صعوبات التعلم المختلفة
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- 🧩 لعبة 1: صائد الكلمات -->
+                <div class="game-card bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 shadow-xl border border-blue-100">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-blue-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-book-open text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-gray-800 dyslexic-font">صائد الكلمات</h3>
+                        <p class="text-center text-blue-600 font-semibold">لعسر القراءة (Dyslexia)</p>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6 text-center">
+                        تساعد في تحسين تمييز الحروف والكلمات من خلال بيئة غابة سحرية ثلاثية الأبعاد
+                    </p>
+                    
+                    <div class="mb-6">
+                        <div class="h-48 rounded-xl overflow-hidden mb-4 forest-bg flex items-center justify-center">
+                            <!-- 3D Game Preview -->
+                            <div class="text-center">
+                                <div class="floating">
+                                    <i class="fas fa-tree text-6xl text-green-300 mb-4"></i>
+                                </div>
+                                <p class="text-white font-bold">غابة الحروف السحرية</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">خط Dyslexic-friendly</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">تفاعل سحب وإفلات</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">تغذية راجعة صوتية</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-xl font-semibold transition">
+                        <i class="fas fa-play ml-2"></i><a href="dyslexia.html">العب الآن</a>
+                    </button>
+                </div>
+                
+                <!-- ✍️ لعبة 2: رحلة الخطاط -->
+                <div class="game-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-3xl p-8 shadow-xl border border-purple-100">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-purple-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-pen-nib text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-gray-800">رحلة الخطاط</h3>
+                        <p class="text-center text-purple-600 font-semibold">لعسر الكتابة (Dysgraphia)</p>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6 text-center">
+                        تحسين المهارات الحركية الدقيقة والكتابة من خلال تتبع الحروف في سماء ثلاثية الأبعاد
+                    </p>
+                    
+                    <div class="mb-6">
+                        <div class="h-48 rounded-xl overflow-hidden mb-4 sky-bg flex items-center justify-center">
+                            <!-- 3D Game Preview -->
+                            <div class="text-center">
+                                <div class="floating">
+                                    <i class="fas fa-cloud text-6xl text-white mb-4"></i>
+                                </div>
+                                <p class="text-white font-bold">سماء الخطوط المتوهجة</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">تعرف على الكتابة اليدوية</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">تتبع مسارات مضيئة</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">اهتزاز وتوجيه صوتي</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-purple-600 hover:bg-purple-700 text-white py-3 rounded-xl font-semibold transition">
+                        <i class="fas fa-play ml-2"></i>  <a href="dysgraphia.html">العب الآن</a>
+                    </button>
+                </div>
+                
+                <!-- 🔢 لعبة 3: مغامرة الأرقام -->
+                <div class="game-card bg-gradient-to-br from-emerald-50 to-teal-50 rounded-3xl p-8 shadow-xl border border-emerald-100">
+                    <div class="mb-6">
+                        <div class="w-20 h-20 bg-emerald-500 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-calculator text-3xl text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-center text-gray-800">مغامرة الأرقام</h3>
+                        <p class="text-center text-emerald-600 font-semibold">لعسر الحساب (Dyscalculia)</p>
+                    </div>
+                    
+                    <p class="text-gray-600 mb-6 text-center">
+                        فهم المفاهيم الرياضية الأساسية من خلال جمع الفواكه والكائنات في جزيرة ثلاثية الأبعاد
+                    </p>
+                    
+                    <div class="mb-6">
+                        <div class="h-48 rounded-xl overflow-hidden mb-4 island-bg flex items-center justify-center">
+                            <!-- 3D Game Preview -->
+                            <div class="text-center">
+                                <div class="floating">
+                                    <i class="fas fa-apple-alt text-6xl text-red-400 mb-4"></i>
+                                </div>
+                                <p class="text-white font-bold">جزيرة الأرقام المرحة</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">تمثيل مرئي للأرقام</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">جمع وتفريق كائنات</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3">
+                                <i class="fas fa-check text-green-600"></i>
+                            </div>
+                            <span class="text-gray-700">ألوان وأشكال مساعدة</span>
+                        </div>
+                    </div>
+                    
+                    <button class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-3 rounded-xl font-semibold transition">
+                        <i class="fas fa-play ml-2"></i> <a href="dyscalculia.html">العب الآن</a> 
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- ✨ قسم المميزات -->
+    <section id="features" class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">مميزات <span class="text-indigo-600">المنصة</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    نقدم تجربة تعليمية فريدة تجمع بين أحدث التقنيات والأسس التربوية
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- ميزة 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-cube text-3xl text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">رسوم ثلاثية الأبعاد</h3>
+                    <p class="text-gray-600">بيئات غنية و شخصيات كرتونية محببة لتعزيز الاندماج</p>
+                </div>
+                
+                <!-- ميزة 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-green-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-user-md text-3xl text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">تصميم متخصص</h3>
+                    <p class="text-gray-600">بالتعاون مع أخصائيين في صعوبات التعلم والعلاج الوظيفي</p>
+                </div>
+                
+                <!-- ميزة 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-yellow-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-trophy text-3xl text-yellow-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">نظام مكافآت</h3>
+                    <p class="text-gray-600">شهادات وكؤوس وشخصيات خاصة لتحفيز الاستمرارية</p>
+                </div>
+                
+                <!-- ميزة 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-lg text-center">
+                    <div class="w-16 h-16 bg-purple-100 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-chart-line text-3xl text-purple-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">تتبع التقدم</h3>
+                    <p class="text-gray-600">تقارير مفصلة عن تطور المهارات ونقاط القوة والضعف</p>
+                </div>
+            </div>
+            
+            <!-- 3D Game Environment Showcase -->
+            <div class="mt-16 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-3xl p-8 md:p-12 text-white">
+                <div class="flex flex-col md:flex-row items-center">
+                    <div class="md:w-2/3 md:pr-12 mb-8 md:mb-0">
+                        <h3 class="text-3xl font-bold mb-4">تجربة ثلاثية الأبعاد غامرة</h3>
+                        <p class="text-xl mb-6 text-indigo-100">
+                            استخدمنا تقنية WebGL لتقديم بيئات ألعاب ثلاثية الأبعاد تفاعلية بالكامل، 
+                            مع إمكانية الدوران والتحريك والتفاعل مع العناصر داخل اللعبة.
+                        </p>
+                        <div class="flex flex-wrap gap-4">
+                            <div class="flex items-center">
+                                <i class="fas fa-vr-cardboard text-2xl ml-2"></i>
+                                <span>متوافق مع نظارات VR</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-tablet-alt text-2xl ml-2"></i>
+                                <span>تحكم باللمس</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-volume-up text-2xl ml-2"></i>
+                                <span>أصوات ثلاثية الأبعاد</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:w-1/3">
+                        <div class="relative h-64 rounded-2xl overflow-hidden shadow-2xl">
+                            <div class="absolute inset-0 bg-gradient-to-br from-blue-900 to-purple-800 flex items-center justify-center">
+                                <div class="text-center">
+                                    <i class="fas fa-gamepad text-6xl mb-4"></i>
+                                    <p class="font-bold">بيئة 3D تفاعلية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 👨‍👩‍👧‍👦 قسم للأهل والمعلمين -->
+    <section id="parents" class="py-16 md:py-24 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">لوحة التحكم <span class="text-indigo-600">للأهل والمعلمين</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    تتبع تقدم الأطفال وخصّص تجربتهم التعليمية
+                </p>
+            </div>
+            
+            <div class="bg-gradient-to-r from-gray-50 to-blue-50 rounded-3xl p-8 md:p-12 shadow-lg">
+                <div class="flex flex-col md:flex-row">
+                    <!-- Dashboard Preview -->
+                    <div class="md:w-1/2 md:pr-8 mb-8 md:mb-0">
+                        <div class="bg-white rounded-2xl shadow-xl p-6">
+                            <h4 class="text-xl font-bold text-gray-800 mb-6">لوحة التحكم - تقدم أحمد</h4>
+                            
+                            <!-- Progress Stats -->
+                            <div class="space-y-6">
+                                <!-- صائد الكلمات Progress -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-semibold text-gray-700">صائد الكلمات</span>
+                                        <span class="font-bold text-blue-600">٧٥٪</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="progress-bar bg-blue-600 h-3 rounded-full" style="--progress: 75%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- رحلة الخطاط Progress -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-semibold text-gray-700">رحلة الخطاط</span>
+                                        <span class="font-bold text-purple-600">٦٠٪</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="progress-bar bg-purple-600 h-3 rounded-full" style="--progress: 60%"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- مغامرة الأرقام Progress -->
+                                <div>
+                                    <div class="flex justify-between mb-2">
+                                        <span class="font-semibold text-gray-700">مغامرة الأرقام</span>
+                                        <span class="font-bold text-emerald-600">٩٠٪</span>
+                                    </div>
+                                    <div class="w-full bg-gray-200 rounded-full h-3">
+                                        <div class="progress-bar bg-emerald-600 h-3 rounded-full" style="--progress: 90%"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Recent Achievements -->
+                            <div class="mt-8">
+                                <h5 class="font-bold text-gray-800 mb-4">الإنجازات الأخيرة</h5>
+                                <div class="flex space-x-4 space-x-reverse">
+                                    <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-trophy text-yellow-600"></i>
+                                    </div>
+                                    <div class="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-star text-blue-600"></i>
+                                    </div>
+                                    <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center">
+                                        <i class="fas fa-medal text-green-600"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Features List -->
+                    <div class="md:w-1/2 md:pl-8">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6 ms-2">كل ما تحتاجه لتتبع التقدم</h3>
+                        
+                        <div class="space-y-6 ms-4">
+                            <div class="flex ">
+                                <div class="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center ml-4 flex-shrink-0">
+                                    <i class="fas fa-chart-bar text-indigo-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">تقارير مفصلة أسبوعية</h4>
+                                    <p class="text-gray-600">تقارير عن التقدم في كل مهارة مع مقارنات زمنية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="w-12 h-12 bg-green-100 rounded-xl flex items-center justify-center ml-4 flex-shrink-0">
+                                    <i class="fas fa-cogs text-green-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">تخصيص كامل</h4>
+                                    <p class="text-gray-600">اضبط الصعوبة، الألوان، السرعة، والمؤثرات الصوتية</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="w-12 h-12 bg-purple-100 rounded-xl flex items-center justify-center ml-4 flex-shrink-0">
+                                    <i class="fas fa-share-alt text-purple-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">مشاركة التقارير</h4>
+                                    <p class="text-gray-600">شارك تقارير التقدم مع المختصين والمعلمين بضغطة زر</p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex">
+                                <div class="w-12 h-12 bg-yellow-100 rounded-xl flex items-center justify-center ml-4 flex-shrink-0">
+                                    <i class="fas fa-lightbulb text-yellow-600 text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-1">اقتراحات ذكية</h4>
+                                    <p class="text-gray-600">اقتراحات لأنشطة إضافية بناءً على نقاط الضعف</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <button class="mt-8 bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-3 rounded-xl font-semibold transition shadow-md ms-3">
+                            <i class="fas fa-user-cog ml-2"></i>  <a href="login.html">انشاء حساب للاهل</a> 
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 📱 قسم التوافق -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">متوافق مع جميع الأجهزة</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    العب على حاسوبك، جهازك اللوحي، أو هاتفك الذكي بدون حاجة لتنزيل تطبيق
+                </p>
+            </div>
+            
+            <div class="flex justify-center space-x-8 space-x-reverse mb-12">
+                <div class="text-center">
+                    <i class="fas fa-desktop text-4xl text-blue-400 mb-2"></i>
+                    <p class="font-semibold">الحواسيب</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-tablet-alt text-4xl text-purple-400 mb-2"></i>
+                    <p class="font-semibold">الأجهزة اللوحية</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-mobile-alt text-4xl text-green-400 mb-2"></i>
+                    <p class="font-semibold">الهواتف الذكية</p>
+                </div>
+                <div class="text-center">
+                    <i class="fas fa-vr-cardboard text-4xl text-yellow-400 mb-2"></i>
+                    <p class="font-semibold">نظارات VR</p>
+                </div>
+            </div>
+            
+            <div class="text-center">
+                <button class="bg-white text-gray-900 hover:bg-gray-100 px-10 py-4 rounded-full font-bold text-lg shadow-lg transition mr-4">
+                    <i class="fas fa-play ml-2"></i>
+                    <a href="#games"> جربه الآن مجانًا</a>
+                </button>
+                <button class="border-2 border-white text-white hover:bg-white hover:text-gray-900 px-10 py-4 rounded-full font-bold text-lg transition">
+                    <i class="fas fa-question-circle ml-2"></i> 
+                    <a href="userquestions.html">  الشائعة الأسئلة</a>
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 🦶 الفوتر -->
+    <footer class="bg-gray-800 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between">
+                <div class="mb-8 md:mb-0">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mr-3">عالم التعلم السحري</h3>
+                    </div>
+                    <p class="text-gray-400 max-w-md">
+                        منصة ألعاب تعليمية ثلاثية الأبعاد لدعم الأطفال ذوي صعوبات التعلم، 
+                        تجمع بين أحدث التقنيات والأسس التربوية.
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">الألعاب</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="dyslexia.html" class="hover:text-white transition">صائد الكلمات</a></li>
+                            <li><a href="dysgraphia.html" class="hover:text-white transition">رحلة الخطاط</a></li>
+                            <li><a href="dyscalculia.html" class="hover:text-white transition">مغامرة الأرقام</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">المصادر</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="login.html" class="hover:text-white transition">للأهل والمعلمين</a></li>
+                            <li><a href="#features" class="hover:text-white transition">البحوث العلمية</a></li>
+                            <li><a href="#home" class="hover:text-white transition">المدونة</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="font-bold text-lg mb-4">اتصل بنا</h4>
+                        <ul class="space-y-2 text-gray-400">
+                            <li><a href="contact.html" class="hover:text-white transition">الدعم الفني</a></li>
+                            <li><a href="contact.html"  class="hover:text-white transition">الشراكة</a></li>
+                            <li><a href="userquestions.html"  class="hover:text-white transition">الاسئلة الشائعة</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>© ٢٠٢٥ عالم التعلم السحري. جميع الحقوق محفوظة. | بالتعاون مع أخصائيي صعوبات التعلم</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- JavaScript for Interactive Elements -->
+    <script>
+        // Mobile Menu Toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Smooth Scrolling for Anchor Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.getElementById('mobile-menu').classList.add('hidden');
+                }
+            });
+        });
+        
+        // Game Card Hover Effects Enhancement
+        document.querySelectorAll('.game-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.1)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.boxShadow = '0 10px 25px rgba(0, 0, 0, 0.05)';
+            });
+        });
+        
+        // Dyslexia Font Toggle (Example Feature)
+        const dyslexiaToggle = document.createElement('button');
+        dyslexiaToggle.innerHTML = '<i class="fas fa-font"></i> خط Dyslexic';
+        dyslexiaToggle.className = 'fixed bottom-4 left-4 bg-indigo-600 text-white px-4 py-2 rounded-full shadow-lg z-50 hidden md:flex items-center';
+        dyslexiaToggle.style.fontSize = '14px';
+        
+        dyslexiaToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dyslexic-font');
+            if(document.body.classList.contains('dyslexic-font')) {
+                this.innerHTML = '<i class="fas fa-font"></i> خط عادي';
+                this.classList.add('bg-purple-600');
+            } else {
+                this.innerHTML = '<i class="fas fa-font"></i> خط Dyslexic';
+                this.classList.remove('bg-purple-600');
+            }
+        });
+        
+        document.body.appendChild(dyslexiaToggle);
+    </script>
+</body>
+</html>

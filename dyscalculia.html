@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مغامرة الأرقام - LearnQuest</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(to bottom, #6366f1, #8b5cf6);
+            min-height: 100vh;
+        }
+        
+        /* Card Styling */
+        .number-card {
+            width: 70px;
+            height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* Hover Effect */
+        .number-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+            border-color: white;
+        }
+
+        /* Active/Click Effect */
+        .number-card:active {
+            transform: scale(0.95);
+        }
+
+        /* Correct Answer Animation */
+        .correct {
+            animation: bounce 0.6s;
+            background-color: #facc15 !important; /* Yellow */
+            color: white;
+            border-color: white;
+        }
+
+        /* Wrong Answer Animation (Shake) */
+        .shake {
+            animation: shake 0.5s;
+            background-color: #ef4444 !important; /* Red */
+            color: white;
+        }
+
+        @keyframes bounce {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.3); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            50% { transform: translateX(5px); }
+            75% { transform: translateX(-5px); }
+            100% { transform: translateX(0); }
+        }
+
+        nav a {
+            transition: all 0.3s;
+        }
+        nav a:hover {
+            color: #facc15;
+        }
+    </style>
+</head>
+<body class="text-white flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="bg-white text-gray-800 rounded-b-3xl p-4 mb-6 flex justify-between items-center shadow-lg z-10">
+        <h1 class="font-bold text-xl text-violet-700"> مغامرة الأرقام 🔢</h1>
+        <a href="index.html" class="bg-violet-600 hover:bg-violet-700 text-white px-4 py-2 rounded-full font-semibold transition shadow-md flex items-center">
+            <i class="fas fa-home ml-2"></i> الرئيسية
+        </a>
+    </nav>
+
+    <!-- Main Game Section -->
+    <section class="container mx-auto mt-4 mb-12 text-center flex-grow">
+        <h1 class="text-3xl md:text-4xl font-bold mb-4">اختر الرقم الصحيح!</h1>
+        <p class="text-lg md:text-xl mb-12 opacity-90">انظر إلى الرقم في الأعلى واختر الرقم المطابق</p>
+
+        <!-- Target Number Display -->
+        <div class="mb-12 relative inline-block">
+            <div class="absolute -inset-4 bg-white/20 rounded-full blur-lg"></div>
+            <span class="text-8xl md:text-9xl font-extrabold drop-shadow-lg" id="target-number">?</span>
+        </div>
+
+        <!-- Number Grid -->
+        <div class="flex justify-center flex-wrap gap-4 md:gap-8 px-4">
+            <button class="number-card bg-red-500 text-white" data-number="1">1</button>
+            <button class="number-card bg-blue-500 text-white" data-number="2">2</button>
+            <button class="number-card bg-yellow-500 text-white" data-number="3">3</button>
+            <button class="number-card bg-purple-500 text-white" data-number="4">4</button>
+            <button class="number-card bg-pink-500 text-white" data-number="5">5</button>
+            <button class="number-card bg-orange-500 text-white" data-number="6">6</button>
+        </div>
+
+        <!-- Message Area -->
+        <div class="mt-12 h-12 text-2xl font-bold" id="message"></div>
+    </section>
+
+    <footer class="text-center py-4 text-white/80 text-sm">
+        <p>لعبة تعليمية ممتعة | مغامرة الأرقام © 2025</p>
+    </footer>
+
+    <!-- Audio Elements (Hidden) -->
+    <!-- صوت نجاح (نغمة لطيفة) -->
+    <audio id="success-sound" src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3"></audio>
+    <!-- صوت خطأ (نغمة منخفضة) -->
+    <audio id="error-sound" src="https://assets.mixkit.co/active_storage/sfx/2003/2003-preview.mp3"></audio>
+
+    <script>
+        const numbers = document.querySelectorAll('.number-card');
+        const target = document.getElementById('target-number');
+        const message = document.getElementById('message');
+        
+        // تعريف الأصوات
+        const successSound = document.getElementById('success-sound');
+        const errorSound = document.getElementById('error-sound');
+
+        // إعدادات الصوت (اختياري: لتقليل الصوت قليلاً)
+        successSound.volume = 0.5;
+        errorSound.volume = 0.5;
+
+        function getRandomNumber() {
+            return Math.floor(Math.random() * 6) + 1;
+        }
+
+        let targetNumber = getRandomNumber();
+        target.textContent = targetNumber;
+
+        numbers.forEach(card => {
+            card.addEventListener('click', () => {
+                const clickedNumber = parseInt(card.dataset.number);
+
+                if (clickedNumber === targetNumber) {
+                    // --- إجابة صحيحة ---
+                    card.classList.add('correct');
+                    message.textContent = "أحسنت! ممتاز 😃";
+                    message.style.color = "#facc15";
+                    
+                    // تشغيل صوت النجاح
+                    successSound.currentTime = 0; // إعادة الصوت للبداية
+                    successSound.play();
+
+                    // إعادة تعيين اللعبة بعد ثانية
+                    setTimeout(() => {
+                        card.classList.remove('correct');
+                        message.textContent = "";
+                        targetNumber = getRandomNumber();
+                        target.textContent = targetNumber;
+                    }, 1000);
+                } else {
+                    // --- إجابة خاطئة ---
+                    card.classList.add('shake');
+                    message.textContent = "حاول مرة أخرى! 🤔";
+                    message.style.color = "#fca5a5";
+
+                    // تشغيل صوت الخطأ
+                    errorSound.currentTime = 0;
+                    errorSound.play();
+
+                    // إزالة تأثير الاهتزاز بعد انتهاء الحركة
+                    setTimeout(() => {
+                        card.classList.remove('shake');
+                    }, 500);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

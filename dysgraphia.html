@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>رحلة الخطاط - لعبة تعليمية</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+    --primary: #8b5cf6;
+    --secondary: #7c3aed;
+    --accent: #f59e0b;
+    --success: #10b981;
+    --danger: #ef4444;
+    --light: #f8fafc;
+    --dark: #1e293b;
+}
+
+* {
+    font-family: 'Cairo', sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; /* إزالة التظليل الأزرق في الموبايل */
+}
+
+body {
+    background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* خلفية الفقاعات */
+#backgroundCanvas {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 0;
+}
+
+/* الشريط العلوي */
+header {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(20px);
+    border-radius: 0 0 1.5rem 1.5rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    padding: 1.2rem 2rem;
+    margin: 0 auto 1.5rem;
+    max-width: 1400px;
+    position: relative;
+    z-index: 100;
+    border-bottom: 4px solid var(--accent);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.logo-icon {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(139, 92, 246, 0.3);
+}
+
+.logo-icon i {
+    font-size: 1.8rem;
+    color: white;
+}
+
+h1 {
+    color: var(--dark);
+    font-weight: 800;
+    font-size: 2.2rem;
+    background: linear-gradient(to right, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* منطقة الرسائل في الأعلى */
+.message-top-container {
+    max-width: 1400px;
+    margin: 0 auto 1.5rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 50;
+}
+
+.message-top-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 1.5rem;
+    padding: 1.2rem 2rem;
+    text-align: center;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: var(--dark);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: none;
+    transition: all 0.3s ease;
+}
+
+/* منطقة التحكم الرئيسية */
+.control-section {
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 10;
+}
+
+.control-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+    align-items: center;
+}
+
+/* قسم الحرف المستهدف */
+.target-section {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    text-align: center;
+}
+
+.target-label {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 1.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.target-letter-container {
+    display: inline-block;
+    position: relative;
+}
+
+.target-letter {
+    display: inline-block;
+    font-size: 6rem;
+    font-weight: 900;
+    color: white;
+    background: linear-gradient(135deg, #f59e0b, #f97316);
+    padding: 1.5rem 3rem;
+    border-radius: 2rem;
+    box-shadow: 
+        0 20px 40px rgba(245, 158, 11, 0.4),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.1),
+        inset 0 5px 15px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+}
+
+.target-letter.flash {
+    transform: scale(1.1);
+    box-shadow: 
+        0 25px 50px rgba(245, 158, 11, 0.6),
+        inset 0 -5px 15px rgba(0, 0, 0, 0.1),
+        inset 0 5px 15px rgba(255, 255, 255, 0.5);
+}
+
+/* قسم النقاط والوقت */
+.stats-section {
+    flex: 1;
+    min-width: 300px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 2rem;
+    padding: 2rem;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.stats-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1.5rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(135deg, #f8fafc, #e2e8f0);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.stat-label {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 0.8rem;
+}
+
+.stat-value {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--primary);
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.timer-value {
+    color: var(--secondary);
+}
+
+.timer-warning {
+    color: var(--danger);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+}
+
+/* منطقة اللعبة */
+.game-area-container {
+    max-width: 1400px;
+    margin: 0 auto 2rem;
+    padding: 0 1rem;
+    position: relative;
+    z-index: 5;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2.5rem;
+    box-shadow: 
+        0 20px 60px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(15px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    z-index: 5;
+    overflow: hidden;
+}
+
+/* الحروف المتحركة */
+.letter {
+    position: absolute;
+    font-size: 3rem;
+    font-weight: 800;
+    cursor: pointer;
+    user-select: none;
+    padding: 0.5rem 1rem;
+    border-radius: 1.2rem;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    z-index: 10;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    animation: float 3s ease-in-out infinite;
+    overflow: hidden;
+    touch-action: manipulation; /* تحسين اللمس */
+}
+
+.letter:hover {
+    transform: scale(1.1);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+    z-index: 20;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* النجوم */
+.star {
+    position: absolute;
+    width: 25px;
+    height: 25px;
+    background: gold;
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    animation: twinkle 2s infinite;
+    z-index: 3;
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* الأزرار */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.8rem 1.8rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 1rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+    border: none;
+    outline: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary), #7c3aed);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 25px rgba(139, 92, 246, 0.4);
+}
+
+.btn i {
+    margin-left: 0.5rem;
+}
+
+/* تذييل الصفحة */
+footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    position: relative;
+    z-index: 10;
+}
+
+/* شاشة البداية */
+#startScreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(124, 58, 237, 0.95);
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    transition: opacity 0.5s ease;
+}
+
+#startScreen h2 {
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+#startBtn {
+    font-size: 1.5rem;
+    padding: 1rem 3rem;
+    background: white;
+    color: var(--secondary);
+}
+
+/* تصميم متجاوب */
+@media (max-width: 1024px) {
+    .control-container {
+        flex-direction: column;
+    }
+    
+    .target-section, .stats-section {
+        width: 100%;
+        max-width: 500px;
+    }
+    
+    .stats-container {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .game-area {
+        height: 50vh;
+    }
+}
+
+@media (max-width: 768px) {
+    header {
+        padding: 1rem;
+        border-radius: 0 0 1rem 1rem;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .target-letter {
+        font-size: 4.5rem;
+        padding: 1rem 2rem;
+    }
+    
+    .stat-value {
+        font-size: 2.5rem;
+    }
+    
+    .letter {
+        font-size: 2.5rem;
+        padding: 0.4rem 0.8rem;
+    }
+}
+</style>
+</head>
+<body>
+    <canvas id="backgroundCanvas"></canvas>
+
+<!-- شاشة البداية -->
+<div id="startScreen">
+    <h2>رحلة الخطاط</h2>
+    <p style="margin-bottom: 2rem; font-size: 1.2rem;">ابحث عن الحرف المستهدف قبل انتهاء الوقت!</p>
+    <button id="startBtn" class="btn btn-primary">
+        <i class="fas fa-play"></i> ابدأ اللعب
+    </button>
+</div>
+
+<header>
+    <div class="flex justify-between items-center">
+        <div class="logo-container">
+            <div class="logo-icon">
+                <i class="fas fa-font"></i>
+            </div>
+            <h1>رحلة الخطاط</h1>
+        </div>
+        <a href="index.html" class="btn btn-primary">
+            <i class="fas fa-home"></i> الرئيسية
+        </a>
+    </div>
+</header>
+
+<!-- منطقة الرسائل في الأعلى -->
+<div class="message-top-container">
+    <div id="messageTopBox" class="message-top-box"></div>
+</div>
+
+<div class="game-area-container">
+    <div id="gameArea" class="game-area"></div>
+</div>
+
+<!-- منطقة التحكم الرئيسية -->
+<div class="control-section">
+    <div class="control-container">
+        <!-- قسم الحرف المستهدف -->
+        <div class="target-section">
+            <div class="target-label">الحرف المستهدف</div>
+            <div class="target-letter-container">
+                <div id="targetLetter" class="target-letter">ا</div>
+            </div>
+        </div>
+        
+        <!-- قسم النقاط والوقت -->
+        <div class="stats-section">
+            <div class="stats-container">
+                <div class="stat-item">
+                    <div class="stat-label">النقاط</div>
+                    <div id="scoreValue" class="stat-value">0</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-label">الوقت المتبقي</div>
+                    <div id="timerValue" class="stat-value timer-value">60</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <p>لعبة تعليمية ممتعة لتعلم الحروف العربية | رحلة الخطاط © 2025</p>
+</footer>
+
+<!-- الأصوات -->
+<audio id="correctSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-winning-chimes-2015.mp3" type="audio/mpeg">
+</audio>
+<audio id="wrongSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3" type="audio/mpeg">
+</audio>
+<audio id="gameOverSound">
+    <source src="https://assets.mixkit.co/sfx/preview/mixkit-retro-arcade-game-over-470.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// خلفية الفقاعات الديناميكية
+const canvas = document.getElementById('backgroundCanvas');
+const ctx = canvas.getContext('2d');
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let bubbles = [];
+for(let i = 0; i < 50; i++) {
+    bubbles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        radius: 5 + Math.random() * 20,
+        speed: 1 + Math.random() * 2,
+        dx: (Math.random() - 0.5) * 1,
+        dy: -1 - Math.random() * 1
+    });
+}
+
+function drawBubbles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    for(let b of bubbles) {
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.2)';
+        ctx.fill();
+        
+        b.x += b.dx;
+        b.y += b.dy;
+        
+        if(b.y < -b.radius) b.y = canvas.height + b.radius;
+        if(b.x > canvas.width + b.radius) b.x = -b.radius;
+        if(b.x < -b.radius) b.x = canvas.width + b.radius;
+    }
+    requestAnimationFrame(drawBubbles);
+}
+drawBubbles();
+
+// إنشاء النجوم في الخلفية
+function createStars() {
+    const gameArea = document.getElementById('gameArea');
+    const starCount = 20;
+    
+    for(let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.width = (15 + Math.random() * 20) + 'px';
+        star.style.height = star.style.width;
+        star.style.animationDelay = Math.random() * 2 + 's';
+        gameArea.appendChild(star);
+    }
+}
+
+// تهيئة العناصر
+const letters = ['ا','ب','ت','ث','ج','ح','خ','د','ذ','ر','ز','س','ش','ص','ض','ط','ظ','ع','غ','ف','ق','ك','ل','م','ن','هـ','و','ي'];
+let targetLetter = 'ا';
+let score = 0;
+let timeLeft = 60;
+let gameActive = false;
+let timerInterval;
+let spawnInterval;
+let difficultyMultiplier = 1;
+
+const gameArea = document.getElementById('gameArea');
+const targetDiv = document.getElementById('targetLetter');
+const scoreValue = document.getElementById('scoreValue');
+const timerValue = document.getElementById('timerValue');
+const messageTopBox = document.getElementById('messageTopBox');
+const startScreen = document.getElementById('startScreen');
+const startBtn = document.getElementById('startBtn');
+const correctSound = document.getElementById('correctSound');
+const wrongSound = document.getElementById('wrongSound');
+const gameOverSound = document.getElementById('gameOverSound');
+
+// ألوان ثابتة للحروف
+const letterColors = [
+    '#FF6B6B', '#4ECDC4', '#FFD166', '#06D6A0', '#118AB2', '#EF476F',
+    '#073B4C', '#7209B7', '#3A86FF', '#FB5607', '#8338EC', '#FF006E',
+    '#FF9E00', '#FFBE0B', '#3A86FF', '#FB5607', '#8338EC', '#FF006E',
+    '#FF9E00', '#FFBE0B', '#3A86FF', '#FB5607', '#8338EC', '#FF006E',
+    '#FF9E00', '#FFBE0B', '#3A86FF', '#FB5607'
+];
+
+// عرض الرسائل في الأعلى
+function showTopMessage(msg, bg, textColor = '#1e293b') {
+    messageTopBox.textContent = msg;
+    messageTopBox.style.background = bg;
+    messageTopBox.style.color = textColor;
+    messageTopBox.style.display = 'block';
+    
+    setTimeout(() => { 
+        messageTopBox.style.display = 'none'; 
+    }, 1500);
+}
+
+// تغيير الحرف المستهدف
+function newTargetLetter() {
+    targetLetter = letters[Math.floor(Math.random() * letters.length)];
+    targetDiv.textContent = targetLetter;
+    targetDiv.classList.add('flash');
+    setTimeout(() => targetDiv.classList.remove('flash'), 300);
+}
+
+// بدء المؤقت
+function startTimer() {
+    timerInterval = setInterval(() => {
+        if (timeLeft > 0 && gameActive) {
+            timeLeft--;
+            timerValue.textContent = timeLeft;
+            
+            // إضافة تحذير عندما يكون الوقت قليلاً
+            if (timeLeft <= 10) {
+                timerValue.classList.add('timer-warning');
+                timerValue.style.color = '#ef4444';
+            }
+        } else if (timeLeft === 0) {
+            endGame();
+        }
+    }, 1000);
+}
+
+// إنشاء حرف جديد
+function createLetter() {
+    if (!gameActive) return;
+    
+    const letterDiv = document.createElement('div');
+    const letter = letters[Math.floor(Math.random() * letters.length)];
+    
+    // استخدام لون ثابت للحرف بناءً على موقعه في المصفوفة
+    const letterIndex = letters.indexOf(letter);
+    const color = letterColors[letterIndex % letterColors.length];
+    
+    letterDiv.innerHTML = `<span>${letter}</span>`;
+    letterDiv.className = 'letter';
+    letterDiv.style.top = Math.random() * (gameArea.clientHeight - 60) + 'px';
+    letterDiv.style.left = Math.random() * (gameArea.clientWidth - 60) + 'px';
+    letterDiv.style.background = color;
+    
+    gameArea.appendChild(letterDiv);
+
+    // زيادة السرعة بناءً على الصعوبة
+    const speedMultiplier = 1 + (difficultyMultiplier * 0.1);
+    const dx = (Math.random() - 0.5) * 2 * speedMultiplier;
+    const dy = (Math.random() - 0.5) * 2 * speedMultiplier;
+
+    function move() {
+        if (!letterDiv.parentElement || !gameActive) return;
+        
+        let top = parseFloat(letterDiv.style.top);
+        let left = parseFloat(letterDiv.style.left);
+        top += dy;
+        left += dx;
+        
+        // الارتداد من الحواف
+        if(top < 0 || top > gameArea.clientHeight - 40) {
+            dy *= -1;
+            top = Math.max(0, Math.min(top, gameArea.clientHeight - 40));
+        }
+        if(left < 0 || left > gameArea.clientWidth - 40) {
+            dx *= -1;
+            left = Math.max(0, Math.min(left, gameArea.clientWidth - 40));
+        }
+        
+        letterDiv.style.top = top + 'px';
+        letterDiv.style.left = left + 'px';
+        
+        requestAnimationFrame(move);
+    }
+    
+    move();
+
+    // حدث النقر (يدعم اللمس والماوس)
+    letterDiv.addEventListener('pointerdown', (e) => {
+        e.preventDefault(); // منع التكبير في الموبايل
+        if(letter === targetLetter) {
+            score += 10;
+            scoreValue.textContent = score;
+            
+            // زيادة الصعوبة كل 50 نقطة
+            if (score % 50 === 0) {
+                difficultyMultiplier++;
+                showTopMessage('زيادة الصعوبة! ⚡', 'linear-gradient(135deg, #fef3c7, #fde68a)', '#92400e');
+            }
+            
+            // عرض رسالة النجاح في الأعلى
+            showTopMessage('إجابة صحيحة! 🎉 +10 نقاط', 'linear-gradient(135deg, #d1fae5, #a7f3d0)', '#065f46');
+            
+            // تشغيل الصوت عند الإجابة الصحيحة
+            try {
+                correctSound.currentTime = 0;
+                correctSound.play();
+            } catch(e) { console.log("Audio play failed"); }
+            
+            newTargetLetter();
+            
+            // تأثير اختفاء الحرف بعد النقر الصحيح
+            letterDiv.style.transform = 'scale(1.3)';
+            letterDiv.style.opacity = '0';
+            setTimeout(() => {
+                if(letterDiv.parentElement) letterDiv.remove();
+            }, 300);
+        } else {
+            // عرض رسالة الخطأ في الأعلى
+            showTopMessage('خطأ! حاول مرة أخرى ❌ -5 نقاط', 'linear-gradient(135deg, #fee2e2, #fecaca)', '#991b1b');
+            
+            // تشغيل صوت الخطأ
+            try {
+                wrongSound.currentTime = 0;
+                wrongSound.play();
+            } catch(e) { console.log("Audio play failed"); }
+            
+            // خصم النقاط
+            score = Math.max(0, score - 5);
+            scoreValue.textContent = score;
+            
+            // تأثير اهتزاز للحرف الخطأ
+            letterDiv.style.transform = 'translateX(5px)';
+            setTimeout(() => {
+                letterDiv.style.transform = 'translateX(-5px)';
+                setTimeout(() => {
+                    letterDiv.style.transform = 'translateX(0)';
+                }, 50);
+            }, 50);
+        }
+    });
+
+    // إزالة الحرف بعد 10 ثواني
+    setTimeout(() => { 
+        if(letterDiv.parentElement) {
+            letterDiv.style.opacity = '0';
+            letterDiv.style.transform = 'scale(0.5)';
+            setTimeout(() => {
+                if(letterDiv.parentElement) letterDiv.remove();
+            }, 300);
+        }
+    }, 10000);
+}
+
+// إنهاء اللعبة
+function endGame() {
+    gameActive = false;
+    clearInterval(timerInterval);
+    clearInterval(spawnInterval);
+    
+    let finalMessage = '';
+    let finalColor = '';
+    
+    if (score >= 200) {
+        finalMessage = `ممتاز! 🏆 حصلت على ${score} نقطة! أنت خبير الحروف!`;
+        finalColor = 'linear-gradient(135deg, #fef3c7, #fde68a)';
+    } else if (score >= 100) {
+        finalMessage = `رائع! ⭐ حصلت على ${score} نقطة! أداء ممتاز!`;
+        finalColor = 'linear-gradient(135deg, #dbeafe, #bfdbfe)';
+    } else if (score >= 50) {
+        finalMessage = `جيد جداً! 👍 حصلت على ${score} نقطة! استمر في التقدم!`;
+        finalColor = 'linear-gradient(135deg, #dcfce7, #bbf7d0)';
+    } else {
+        finalMessage = `حصلت على ${score} نقطة! يمكنك التحسن بالممارسة! 💪`;
+        finalColor = 'linear-gradient(135deg, #f3e8ff, #e9d5ff)';
+    }
+    
+    showTopMessage(finalMessage, finalColor, '#1e293b');
+    
+    // تشغيل صوت انتهاء اللعبة
+    try {
+        gameOverSound.currentTime = 0;
+        gameOverSound.play();
+    } catch(e) { console.log("Audio play failed"); }
+    
+    // زر إعادة المحاولة
+    setTimeout(() => {
+        const restartBtn = document.createElement('button');
+        restartBtn.className = 'btn btn-primary';
+        restartBtn.style.position = 'fixed';
+        restartBtn.style.bottom = '2rem';
+        restartBtn.style.left = '50%';
+        restartBtn.style.transform = 'translateX(-50%)';
+        restartBtn.innerHTML = '<i class="fas fa-redo"></i> العب مرة أخرى';
+        restartBtn.onclick = () => location.reload();
+        document.body.appendChild(restartBtn);
+    }, 2000);
+}
+
+// بدء اللعبة
+function initGame() {
+    createStars();
+    newTargetLetter();
+    startTimer();
+    
+    // إنشاء الحروف بشكل دوري
+    spawnInterval = setInterval(() => {
+        if (gameActive) {
+            createLetter();
+            // زيادة صعوبة اللعبة بمرور الوقت
+            if (timeLeft < 30 && Math.random() > 0.5) {
+                createLetter();
+            }
+        }
+    }, 1200);
+    
+    // إنشاء بعض الحروف في البداية
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => createLetter(), i * 600);
+    }
+}
+
+// بدء اللعبة عند الضغط على زر البداية
+startBtn.addEventListener('click', () => {
+    startScreen.style.opacity = '0';
+    setTimeout(() => {
+        startScreen.style.display = 'none';
+        gameActive = true;
+        initGame();
+    }, 500);
+});
+
+// تعديل الحجم عند تغيير نافذة المتصفح
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>صائد الكلمات - عالم التعلم السحري</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Cairo', sans-serif; background: linear-gradient(135deg,#1a5f7a,#0ea5e9); color:white; text-align:center; padding:2rem; }
+  .letter { display:inline-block; width:60px; height:60px; line-height:60px; margin:5px; font-size:2rem; font-weight:bold; border-radius:15px; cursor:pointer; transition:0.3s; }
+  .letter:hover { transform: scale(1.2); }
+  #wordDisplay { font-size:2rem; margin:20px 0; letter-spacing:0.3em; }
+  #result { margin-top:20px; font-size:1.5rem; font-weight:bold; }
+</style>
+</head>
+<body>
+
+<!-- 🌟 شريط الناف -->
+<nav class="bg-white text-gray-800 rounded-xl p-4 mb-6 flex justify-between items-center shadow-lg">
+    <h1 class="font-bold text-xl text-blue-700">صائد الكلمات 🧩</h1>
+    <a href="index.html" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-full font-semibold transition shadow-md">
+        <i class="fas fa-home ml-2"></i> الرئيسية
+    </a>
+</nav>
+
+<p id="instructions" class="text-xl mb-4">كوّن الكلمة المطلوبة من الحروف التالية!</p>
+
+<!-- الكلمة المطلوبة -->
+<p>الكلمة المطلوبة:</p>
+<div id="targetWord" class="text-yellow-300 font-bold text-3xl mb-6">تفاحة</div>
+
+<!-- عرض الحروف للاختيار -->
+<div id="lettersContainer"></div>
+
+<!-- الكلمة التي يكونها الطفل -->
+<p id="wordDisplay" class="text-white"></p>
+
+<p id="result"></p>
+
+<button id="reset" class="bg-white text-blue-600 px-6 py-3 rounded-full font-bold shadow-md hover:bg-gray-100 transition mt-6">
+  إعادة اللعب
+</button>
+
+<footer>
+    <p>لعبة تعليمية ممتعة لتعلم الحروف العربية |صائد الكلمات  © 2025</p>
+</footer>
+<script>
+// قائمة بالكلمات
+const wordsList = ["تفاحة", "موزة", "برتقالة", "كرز", "عنب"];
+let currentWord = '';
+let currentTarget = '';
+
+const lettersContainer = document.getElementById('lettersContainer');
+const wordDisplay = document.getElementById('wordDisplay');
+const result = document.getElementById('result');
+const targetWordElem = document.getElementById('targetWord');
+
+function pickNewWord() {
+    currentTarget = wordsList[Math.floor(Math.random() * wordsList.length)];
+    targetWordElem.textContent = currentTarget;
+}
+
+// إنشاء الحروف مع خلط
+function generateLetters(word) {
+    lettersContainer.innerHTML = '';
+    const letters = word.split('');
+    const extraLetters = ['ب','ت','ث','ج','ح','خ','د','ر','ز','س','ش','ص','ط','ع','ف'];
+    const allLetters = [...letters, ...extraLetters].sort(() => Math.random() - 0.5);
+    
+    allLetters.forEach(letter => {
+        const span = document.createElement('span');
+        span.className = 'letter bg-white text-blue-700';
+        span.textContent = letter;
+        span.addEventListener('click', () => addLetter(letter));
+        lettersContainer.appendChild(span);
+    });
+}
+
+function addLetter(letter) {
+    currentWord += letter;
+    wordDisplay.textContent = currentWord;
+
+    if(currentWord.length === currentTarget.length){
+        if(currentWord === currentTarget){
+            result.textContent = '✅ أحسنت! لقد كونت الكلمة الصحيحة!';
+            result.style.color = '#00ff00';
+
+            // بعد 2 ثانية، نغير الكلمة تلقائيًا
+            setTimeout(() => {
+                currentWord = '';
+                wordDisplay.textContent = '';
+                result.textContent = '';
+                pickNewWord();
+                generateLetters(currentTarget);
+            }, 2000);
+
+        } else {
+            result.textContent = '❌ حاول مرة أخرى!';
+            result.style.color = '#ff4d4d';
+        }
+    }
+}
+
+document.getElementById('reset').addEventListener('click', () => {
+    currentWord = '';
+    wordDisplay.textContent = '';
+    result.textContent = '';
+    pickNewWord();
+    generateLetters(currentTarget);
+});
+
+// بدء اللعبة
+pickNewWord();
+generateLetters(currentTarget);
+</script>
+
+</body>
+</html>

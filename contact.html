@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا - عالم التعلم السحري</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Custom styles to match the main page */
+        :root {
+            --primary: #4f46e5;
+            --secondary: #10b981;
+            --accent: #f59e0b;
+            --light: #f8fafc;
+            --dark: #1e293b;
+        }
+        
+        .form-container {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        
+        .input-field {
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            transition: border-color 0.3s ease;
+        }
+        
+        .input-field:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+            border-radius: 12px;
+            transition: transform 0.2s ease;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+        
+        .contact-info {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            border-radius: 20px;
+            color: white;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    
+    <!-- 🔝 شريط التنقل (مبسط) -->
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center h-20">
+            <!-- Logo -->
+            <div class="flex items-center space-x-3 rtl:space-x-reverse">
+                <div class="w-12 h-12 bg-indigo-100 rounded-full flex items-center justify-center">
+                    <i class="fas fa-gamepad text-2xl text-indigo-600"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-indigo-700">
+                    عالم التعلم <span class="text-emerald-500">السحري</span>
+                </h1>
+            </div>
+            
+            <!-- Back to Home -->
+            <a href="index.html" class="text-gray-700 hover:text-indigo-600 font-semibold transition">
+                <i class="fas fa-home ml-2"></i> العودة للرئيسية
+            </a>
+        </div>
+    </nav>
+
+    <!-- 📞 قسم التواصل معنا -->
+    <section class="py-16 md:py-24">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">تواصل <span class="text-indigo-600">معنا</span></h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    نحن هنا لمساعدتك! إذا كان لديك أي استفسار حول الألعاب التعليمية أو المنصة، أرسل لنا رسالة وسنرد عليك في أقرب وقت ممكن.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- نموذج الاتصال -->
+                <div class="form-container p-8 md:p-12">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-6">أرسل رسالة</h3>
+                    
+                    <form action="#" method="POST" class="space-y-6">
+                        <!-- حقل الاسم -->
+                        <div>
+                            <label for="name" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-user ml-2"></i> الاسم الكامل
+                            </label>
+                            <input 
+                                type="text" 
+                                id="name" 
+                                name="name" 
+                                class="input-field w-full px-4 py-3 text-right" 
+                                placeholder="أدخل اسمك الكامل" 
+                                required
+                            >
+                        </div>
+                        
+                        <!-- حقل البريد الإلكتروني -->
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-envelope ml-2"></i> البريد الإلكتروني
+                            </label>
+                            <input 
+                                type="email" 
+                                id="email" 
+                                name="email" 
+                                class="input-field w-full px-4 py-3 text-right" 
+                                placeholder="أدخل بريدك الإلكتروني" 
+                                required
+                            >
+                        </div>
+                        
+                        <!-- حقل الموضوع -->
+                        <div>
+                            <label for="subject" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-tag ml-2"></i> الموضوع
+                            </label>
+                            <input 
+                                type="text" 
+                                id="subject" 
+                                name="subject" 
+                                class="input-field w-full px-4 py-3 text-right" 
+                                placeholder="ما هو موضوع رسالتك؟" 
+                                required
+                            >
+                        </div>
+                        
+                        <!-- حقل الرسالة -->
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-gray-700 mb-2">
+                                <i class="fas fa-comment ml-2"></i> الرسالة
+                            </label>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="5" 
+                                class="input-field w-full px-4 py-3 text-right resize-none" 
+                                placeholder="اكتب رسالتك هنا..." 
+                                required
+                            ></textarea>
+                        </div>
+                        
+                        <!-- زر الإرسال -->
+                        <button 
+                            type="submit" 
+                            class="btn-primary w-full text-white py-3 font-semibold shadow-lg hover:shadow-xl"
+                        >
+                            <i class="fas fa-paper-plane ml-2"></i> إرسال الرسالة
+                        </button>
+                    </form>
+                    
+                    <!-- رسالة نجاح أو خطأ -->
+                    <div id="success-message" class="hidden mt-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded-lg">
+                        <i class="fas fa-check-circle ml-2"></i> تم إرسال رسالتك بنجاح! سنتواصل معك قريبًا.
+                    </div>
+                    <div id="error-message" class="hidden mt-4 p-4 bg-red-100 border border-red-400 text-red-700 rounded-lg">
+                        <i class="fas fa-exclamation-triangle ml-2"></i> يرجى ملء جميع الحقول بشكل صحيح.
+                    </div>
+                </div>
+                
+                <!-- معلومات الاتصال -->
+                <div class="contact-info p-8 md:p-12">
+                    <h3 class="text-2xl font-bold mb-6">معلومات الاتصال</h3>
+                    
+                    <div class="space-y-6">
+                        <!-- البريد الإلكتروني -->
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-envelope text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">البريد الإلكتروني</h4>
+                                <p>support@LearnQuestWorld.com</p>
+                            </div>
+                        </div>
+                        
+                        <!-- الهاتف -->
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-phone text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">الهاتف</h4>
+                                <p>+20 123 456 789</p>
+                            </div>
+                        </div>
+                        
+                        <!-- العنوان -->
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-map-marker-alt text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">العنوان</h4>
+                                <p>مصر، المنصورة </p>
+                            </div>
+                        </div>
+                        
+                        <!-- ساعات العمل -->
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-white bg-opacity-20 rounded-full flex items-center justify-center ml-4">
+                                <i class="fas fa-clock text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-semibold">ساعات العمل</h4>
+                                <p>الأحد - الخميس: 9 ص - 5 م</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- وسائل التواصل الاجتماعي -->
+                    <div class="mt-8">
+                        <h4 class="font-semibold mb-4">تابعنا على وسائل التواصل</h4>
+                        <div class="flex space-x-4 space-x-reverse">
+                            <a href="#" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="#" class="w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center hover:bg-opacity-30 transition">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 🦶 الفوتر (مبسط) -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-gray-400">© ٢٠٢٥ عالم التعلم السحري. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+    
+    <!-- JavaScript للتحقق البسيط -->
+    <script>
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            const successMessage = document.getElementById('success-message');
+            const errorMessage = document.getElementById('error-message');
+            
+            // إخفاء الرسائل السابقة
+            successMessage.classList.add('hidden');
+            errorMessage.classList.add('hidden');
+            
+            // تحقق بسيط
+            if (!name || !email || !subject || !message) {
+                errorMessage.classList.remove('hidden');
+                return;
+            }
+            
+            // محاكاة إرسال الرسالة الناجح
+            successMessage.classList.remove('hidden');
+            // في التطبيق الحقيقي، سيتم إرسال البيانات إلى الخادم
+            document.querySelector('form').reset();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnQuest - الألعاب</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+</head>
+<body>
+
+<nav>
+    <h1>🌟 LearnQuest</h1>
+    <div>
+        <button data-section="home">الرئيسية</button>
+        <button data-section="games">الألعاب</button>
+        <button data-section="about">عن الموقع</button>
+        <button data-section="parent">الوالدين</button>
+    </div>
+</nav>
+
+<section id="games" class="section active">
+    <h1>🪐 مركز الألعاب الثلاثية الأبعاد</h1>
+    <p>اختر اللعبة التي تريد أن تبدأ بها!</p>
+
+    <div id="games-3d" style="width:100%; height:500px; border-radius:20px; background:rgba(255,255,255,0.05); margin-top:20px;"></div>
+
+    <div class="grid" style="display:flex; justify-content:center; margin-top:30px; gap:20px;">
+        <div class="card" onclick="showSection('dyslexia')">
+            <h2>🌳 صائد الكلمات</h2>
+        </div>
+        <div class="card" onclick="showSection('dysgraphia')">
+            <h2>☁️ رحلة الخطاط</h2>
+        </div>
+        <div class="card" onclick="showSection('dyscalculia')">
+            <h2>🏝️ مغامرة الأرقام</h2>
+        </div>
+    </div>
+</section>
+
+<script src="js/main.js"></script>
+<script>
+const container = document.getElementById('games-3d');
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, container.clientWidth/container.clientHeight, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer({ alpha:true, antialias:true });
+renderer.setSize(container.clientWidth, container.clientHeight);
+container.appendChild(renderer.domElement);
+
+// إضاءة
+const light = new THREE.DirectionalLight(0xffffff,1);
+light.position.set(10,10,10);
+scene.add(light);
+
+// تحميل موديلات 3D: كوكب + روبوت كمثال
+const loader = new THREE.GLTFLoader();
+let planets = ['assets/models/planet1.glb','assets/models/planet2.glb'];
+planets.forEach((path, index)=>{
+    loader.load(path, gltf=>{
+        let model = gltf.scene;
+        model.position.set(index*2-2,0,0);
+        model.scale.set(0.5,0.5,0.5);
+        scene.add(model);
+    });
+});
+
+// روبوت في الوسط
+loader.load('assets/models/robot.glb', gltf=>{
+    let robot = gltf.scene;
+    robot.position.set(0,0,0);
+    robot.scale.set(0.6,0.6,0.6);
+    scene.add(robot);
+});
+
+camera.position.z = 7;
+
+// حركة بسيطة
+function animate(){
+    requestAnimationFrame(animate);
+    scene.children.forEach(obj=>{
+        if(obj.rotation) obj.rotation.y += 0.005;
+    });
+    renderer.render(scene, camera);
+}
+animate();
+</script>
+
+</body>
+</html>
